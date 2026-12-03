@@ -1,18 +1,38 @@
-"""Calcul des métriques et comparaison des modèles — Mission 5.
+"""Métriques multiclasse et évaluation finale."""
 
-Squelette documenté : aucune fonction n'est encore implémentée.
+import pandas as pd
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 
-Responsabilités prévues
------------------------
-- Métriques : Accuracy, Precision, Recall, F1-score par classe, F1 macro,
-  F1 pondéré, matrice de confusion (ordre des classes : ``config.TARGET_CLASSES``).
-- Tableau de synthèse des scores de validation croisée (moyenne ± écart-type)
-  pour la référence élémentaire et les quatre algorithmes.
-- Évaluation finale UNIQUE du modèle retenu sur le jeu de test.
+from src import config
 
-Règles
-------
-- La métrique principale est choisie et justifiée AVANT l'ajustement des
-  hyperparamètres (voir ``docs/methodology.md``).
-- Une Accuracy élevée ne suffit pas : toujours examiner les scores par classe.
-"""
+
+def evaluate_predictions(y_true, y_pred) -> dict:
+    """Calcule les métriques globales, par classe et matrice de confusion."""
+    labels = list(config.TARGET_CLASSES)
+    return {
+        "accuracy": accuracy_score(y_true, y_pred),
+        "precision_macro": precision_score(
+            y_true, y_pred, labels=labels, average="macro", zero_division=0
+        ),
+        "recall_macro": recall_score(
+            y_true, y_pred, labels=labels, average="macro", zero_division=0
+        ),
+        "f1_macro": f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0),
+        "f1_weighted": f1_score(y_true, y_pred, labels=labels, average="weighted", zero_division=0),
+        "report": classification_report(
+            y_true, y_pred, labels=labels, zero_division=0, output_dict=True
+        ),
+        "confusion_matrix": confusion_matrix(y_true, y_pred, labels=labels),
+    }
+
+
+def summarize_cv(rows: list[dict]) -> pd.DataFrame:
+    """Résume les scores par configuration avec moyenne et écart-type."""
+    return pd.DataFrame(rows).groupby("model")["f1_macro"].agg(["mean", "std", "count"])

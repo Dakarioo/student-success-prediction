@@ -145,3 +145,7 @@ jeu d'apprentissage**.
 - Un modèle prédictif ne doit pas fonder seul une décision individuelle concernant un étudiant.
 - Le modèle est réalisé dans un **cadre pédagogique** et ne constitue **pas** un outil de décision
   opérationnel.
+
+## Décisions retenues pour les analyses (3 décembre 2026)
+
+Les 80 lignes parfaitement identiques ont été dédupliquées avant séparation : les 4 424 lignes restantes correspondent à des identifiants uniques. Le F1 macro a été choisi comme métrique de sélection, car la classe majoritaire représente 50,0 % des observations et la classe minoritaire 17,9 %. Les identifiants et les deux métadonnées d’export sont exclus des prédicteurs. Les trois variables documentées comme dérivées ou duplicatives sont écartées dans l’analyse principale. Ces décisions sont proposées à la relecture du binôme dans `decision_log.md`.

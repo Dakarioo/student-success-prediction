@@ -1,23 +1,61 @@
-"""Nettoyage et transformations — Mission 2.
+"""Nettoyage déterministe et pipelines sans fuite de données."""
 
-Squelette documenté : aucune fonction n'est encore implémentée.
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-Responsabilités prévues
------------------------
-1. Nettoyage déterministe, sans paramètre appris (applicable avant la séparation
-   apprentissage / test) : conversion de types, harmonisation des modalités,
-   correction d'incohérences justifiées, traitement des doublons.
-2. Transformations apprises (imputation, mise à l'échelle, encodage) :
-   construites sous forme de ``ColumnTransformer`` / ``Pipeline`` scikit-learn,
-   ajustées UNIQUEMENT sur la partie apprentissage de chaque pli, puis sur
-   l'intégralité du jeu d'apprentissage pour le modèle final.
-3. Sélection des variables explicatives, justifiée par le sens métier et
-   l'audit (et non uniquement par des critères statistiques).
+from src import config
 
-Règles
-------
-- Ne jamais écraser ``data/raw/`` ; les sorties éventuelles vont dans
-  ``data/interim/`` ou ``data/processed/``.
-- Aucun ``fit`` sur l'ensemble des données avant la séparation.
-- Chaque décision importante est justifiée dans ``docs/decision_log.md``.
-"""
+DROP_COLUMNS = (config.STUDENT_ID, "version_export", "code_campagne")
+NUMERIC_TEXT_COLUMNS = (
+    "note_diplome_anterieur",
+    "note_admission",
+    "age_inscription",
+    "note_moyenne_s1",
+    "note_moyenne_s2",
+)
+REDUNDANT_COLUMNS = ("note_admission_archive", "age_inscription_mois", "niveau_dossier")
+
+
+def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+    """Retire uniquement les copies exactes et convertit les numériques documentées."""
+    result = df.drop_duplicates().copy()
+    for column in NUMERIC_TEXT_COLUMNS:
+        if column in result:
+            result[column] = pd.to_numeric(result[column], errors="coerce")
+    return result
+
+
+def select_features(
+    df: pd.DataFrame, *, drop_redundant: bool = True
+) -> tuple[pd.DataFrame, pd.Series]:
+    """Sépare X/y et retire identifiants, métadonnées et doublons de mesure proposés."""
+    excluded = [config.TARGET, *DROP_COLUMNS]
+    if drop_redundant:
+        excluded.extend(REDUNDANT_COLUMNS)
+    X = df.drop(columns=[c for c in excluded if c in df])
+    return X, df[config.TARGET].copy()
+
+
+def make_preprocessor(X: pd.DataFrame, *, scale_numeric: bool = True) -> ColumnTransformer:
+    """Construit l’imputation et l’encodage à ajuster dans chaque pli."""
+    numeric = X.select_dtypes(include="number").columns.tolist()
+    categorical = X.columns.difference(numeric).tolist()
+    numeric_steps = [("imputer", SimpleImputer(strategy="median"))]
+    if scale_numeric:
+        numeric_steps.append(("scaler", StandardScaler()))
+    numeric_pipeline = Pipeline(numeric_steps)
+    categorical_pipeline = Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("encoder", OneHotEncoder(handle_unknown="ignore")),
+        ]
+    )
+    return ColumnTransformer(
+        [
+            ("numeric", numeric_pipeline, numeric),
+            ("categorical", categorical_pipeline, categorical),
+        ]
+    )

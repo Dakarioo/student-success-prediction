@@ -1,18 +1,26 @@
-"""Importance des variables et interprétation — Mission 6.
+"""Interprétation prudente des variables d’un pipeline à arbres."""
 
-Squelette documenté : aucune fonction n'est encore implémentée.
+import pandas as pd
+from sklearn.inspection import permutation_importance
 
-Responsabilités prévues
------------------------
-- Importance des variables d'au moins un modèle à arbres (importance par
-  impureté et/ou par permutation calculée sur des données non vues).
-- Comparaison des importances entre plusieurs modèles à arbres.
-- Remise des variables encodées dans leur nom d'origine pour la lecture.
 
-Règles
-------
-- Une variable importante est associée à la prédiction du modèle ;
-  elle n'en est pas la cause. Cette distinction figure dans chaque interprétation.
-- L'importance par impureté favorise les variables continues ou à nombreuses
-  modalités : ce biais doit être mentionné.
-"""
+def permutation_importances(
+    model, X: pd.DataFrame, y: pd.Series, *, scoring="f1_macro", n_repeats=10, random_state=42
+) -> pd.DataFrame:
+    """Calcule l’importance par permutation sur des observations non utilisées à l’ajustement."""
+    result = permutation_importance(
+        model,
+        X,
+        y,
+        scoring=scoring,
+        n_repeats=n_repeats,
+        random_state=random_state,
+        n_jobs=-1,
+    )
+    return pd.DataFrame(
+        {
+            "feature": X.columns,
+            "importance_mean": result.importances_mean,
+            "importance_std": result.importances_std,
+        }
+    ).sort_values("importance_mean", ascending=False)

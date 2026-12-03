@@ -1,59 +1,50 @@
 # Synthèse décisionnelle — Prédiction du parcours académique des étudiants
 
-> **Livrable 2 de la SAÉ 5.03 — squelette à compléter.**
-> Public : responsable de l'établissement, **non spécialiste du Machine Learning**.
-> Style : phrases courtes, aucun jargon non expliqué, chiffres réels uniquement, orienté décision.
-> Longueur cible : à définir selon les consignes de remise.
-
-**Auteurs :** Membre 1, Membre 2 · **Date :** *à compléter*
-
----
+**Livrable 2 de la SAÉ 5.03 — version de travail**
+**Auteurs :** à renseigner · **Date :** 3 décembre 2026
 
 ## 1. Contexte
 
-*À compléter.* Pourquoi l'établissement s'intéresse au parcours de ses étudiants ; quelles données ont
-été utilisées (nature, période couverte, nombre d'étudiants), en termes simples.
+Ce projet pédagogique étudie si les informations disponibles à l’inscription et jusqu’à la fin du deuxième semestre peuvent aider à anticiper le statut d’un étudiant à l’échéance normale de sa formation. Le fichier fourni pour l’exercice contient 4 504 lignes et 33 variables. Certaines données sont simulées ; les résultats ne décrivent donc pas nécessairement une population réelle.
 
 ## 2. Problématique
 
-*À compléter.* La question posée, formulée pour un décideur : peut-on anticiper, dès la fin de la
-première année, si un étudiant risque d'abandonner, d'être encore en cours ou d'être diplômé à
-l'échéance normale de sa formation ?
+Peut-on distinguer les étudiants qui abandonneront, resteront en cours ou obtiendront leur diplôme, sans qu’une prédiction devienne une décision automatique à leur sujet ?
 
-## 3. Principales difficultés rencontrées
+## 3. Difficultés rencontrées
 
-*À compléter à partir de l'audit réel.* Exemples de points à traiter s'ils sont confirmés : qualité des
-données, informations en double, répartition inégale des trois situations, risque de résultats
-trop optimistes.
+L’audit a relevé 80 copies exactes de lignes. Elles ont été retirées avant la séparation, ce qui laisse 4 424 étudiants avec des identifiants uniques. Plusieurs colonnes quantitatives étaient enregistrées en texte et nécessitaient une conversion. Des valeurs sont manquantes ; des incohérences existent entre certaines UE inscrites et validées. Les classes sont déséquilibrées : 50,0 % « Diplômé », 32,1 % « Abandon » et 17,9 % « En cours ».
 
-## 4. Solution proposée
+## 4. Solution étudiée
 
-*À compléter.* La démarche en quelques étapes compréhensibles ; le modèle retenu et la raison de ce
-choix, expliqués sans jargon.
+Les données ont été séparées en apprentissage et test (80/20, graine 42). Imputation et encodage sont intégrés aux pipelines et ajustés au sein des plis. Cinq configurations de référence ont été comparées en validation croisée stratifiée à cinq plis ; les hyperparamètres des quatre modèles ont ensuite été testés par boucles explicites. Le F1 macro a servi à la sélection afin de donner le même poids aux trois classes.
 
-## 5. Résultats essentiels
+Le modèle retenu par validation croisée est une forêt aléatoire de 100 arbres (F1 macro moyen : 0,677 ; écart-type : 0,011). La configuration XGBoost la mieux classée obtient 0,676 (écart-type : 0,019), un résultat proche de celui de la forêt aléatoire.
 
-*À compléter avec les résultats réels de l'évaluation finale.*
+## 5. Résultats sur le jeu test
 
-| Indicateur | Valeur | Ce que cela signifie concrètement |
-|---|---|---|
-| *À compléter* | | |
+Le jeu test a été réservé à une évaluation finale unique. La forêt aléatoire atteint une exactitude de 76,7 % et un F1 macro de 0,679.
 
-## 6. Interprétation métier
+| Statut | Précision | Rappel | F1 | Effectif test |
+|---|---:|---:|---:|---:|
+| Abandon | 0,840 | 0,757 | 0,796 | 284 |
+| En cours | 0,544 | 0,308 | 0,394 | 159 |
+| Diplômé | 0,770 | 0,939 | 0,846 | 442 |
 
-*À compléter.* Facteurs **associés** au parcours des étudiants selon le modèle, et ce qu'ils suggèrent
-pour l'accompagnement. Rappel : une association n'est pas une relation de cause à effet.
+Le modèle reconnaît nettement mieux les diplômés que les étudiants encore en cours. Il manque près de sept étudiants « En cours » sur dix dans ce test ; cette faiblesse interdit d’utiliser seul son résultat pour orienter une décision individuelle.
+
+## 6. Interprétation
+
+Les variables les plus importantes dans la forêt aléatoire concernent les UE validées et les moyennes des deux semestres. Cette importance est une association avec les prédictions, pas une preuve de causalité. Elle peut aussi favoriser les variables numériques et doit être complétée par une analyse dédiée.
 
 ## 7. Limites
 
-*À compléter.* Données en partie simulées, erreurs possibles du modèle et leurs conséquences,
-risques éthiques (stigmatisation, variables socio-économiques).
+Les données sont partiellement simulées, proviennent d’un seul jeu fourni pour l’exercice et comportent des valeurs manquantes et incohérences. La classe « En cours » reste difficile à reconnaître. Les variables socio-économiques peuvent reproduire des inégalités ou stigmatiser. Les résultats ne sont pas généralisables à une population réelle sans validation externe.
 
 ## 8. Recommandations
 
-*À compléter.* Recommandations concrètes et prudentes : usage possible comme aide au repérage, jamais
-comme décision automatique ; précautions ; conditions préalables à une éventuelle utilisation réelle.
+Ne pas utiliser ce modèle pour prendre ou automatiser une décision concernant un étudiant. Dans le cadre de l’exercice, il peut servir à illustrer l’évaluation multiclasse et ses limites. Toute étude réelle exigerait des données représentatives, une analyse d’équité, une validation indépendante, une revue humaine et une définition claire des conséquences d’une erreur.
 
 ---
 
-*Travail réalisé dans un cadre pédagogique : le modèle ne constitue pas un outil de décision opérationnel.*
+*Travail pédagogique : ce modèle ne constitue pas un outil de décision opérationnel.*
