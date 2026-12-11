@@ -8,10 +8,10 @@ formation, à partir des informations disponibles jusqu'à la fin du deuxième s
 ![pandas](https://img.shields.io/badge/pandas-3.x-150458?logo=pandas&logoColor=white)
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.8%2B-F7931E?logo=scikitlearn&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-3.x-189FDD)
-![Statut](https://img.shields.io/badge/statut-en%20cours-lightgrey)
+![Statut](https://img.shields.io/badge/statut-termin%C3%A9%20(p%C3%A9dagogique)-blue)
 
-> **Projet pédagogique en cours de réalisation.** Aucun résultat n'est encore disponible. Le modèle
-> produit ne constitue pas un outil de décision académique opérationnel.
+> **Projet pédagogique réalisé dans le cadre de la SAÉ 5.03.** Le modèle produit illustre la démarche
+> scientifique de Data Mining et ne constitue pas un outil de décision académique opérationnel.
 
 ---
 
@@ -208,20 +208,40 @@ Voir [`CONTRIBUTING.md`](CONTRIBUTING.md), [`docs/collaboration.md`](docs/collab
 
 | Mission | Statut |
 |---|---|
-| Initialisation du projet | Structure créée |
-| 1. Exploration et audit | À démarrer |
-| 2. Prétraitement | À démarrer |
-| 3. Modélisation | À démarrer |
-| 4. Validation croisée et optimisation | À démarrer |
-| 5. Évaluation | À démarrer |
-| 6. Interprétation et recommandations | À démarrer |
-| Synthèse décisionnelle | À démarrer |
+| Initialisation du projet | Terminée |
+| 1. Exploration et audit | Terminée |
+| 2. Prétraitement | Terminée |
+| 3. Modélisation | Terminée |
+| 4. Validation croisée et optimisation | Terminée |
+| 5. Évaluation | Terminée |
+| 6. Interprétation et recommandations | Terminée |
+| Synthèse décisionnelle | Terminée |
 
 ## Résultats
 
-> **À compléter** après l'évaluation finale. Cette section présentera uniquement des résultats
-> réellement obtenus : tableau de validation croisée (moyenne ± écart-type), performances du modèle
-> retenu sur le jeu de test, matrice de confusion, principales variables associées aux prédictions.
+### Validation croisée stratifiée (5 plis, meilleure configuration par algorithme)
+
+| Modèle | Hyperparamètre retenu | F1 macro (moy. ± std) | Accuracy | F1 pondéré |
+|---|---|---:|---:|---:|
+| XGBoost | `n_estimators=150` | **0,6784 ± 0,0207** | 0,7530 | 0,7433 |
+| Random Forest | `n_estimators=100` | 0,6767 ± 0,0106 | **0,7669** | **0,7480** |
+| CART | `max_depth=3` | 0,6610 ± 0,0220 | 0,7313 | 0,7247 |
+| KNN | `n_neighbors=7` | 0,6210 ± 0,0214 | 0,7183 | 0,6973 |
+| Référence (`DummyClassifier`) | — | 0,2220 ± 0,0002 | 0,4993 | 0,3325 |
+
+### Évaluation finale sur le jeu de test (885 étudiants, évaluation unique)
+
+Modèle évalué : **XGBoost (`n_estimators=150`)** — Accuracy = **77,4 %**, F1 macro = **0,6947**, F1 pondéré = **0,7629**.
+
+| Classe | Précision | Rappel | F1-score | Effectif |
+|---|---:|---:|---:|---:|
+| Abandon | 0,8222 | 0,7817 | 0,8014 | 284 |
+| En cours | 0,5000 | 0,3648 | 0,4218 | 159 |
+| Diplômé | 0,8116 | 0,9163 | 0,8608 | 442 |
+
+Variables les plus associées aux prédictions (importance par permutation en F1 macro) : `ue_validees_s2`,
+`frais_scolarite_a_jour`, `ue_validees_s1` et `note_moyenne_s2`. Les graphiques et tableaux détaillés sont
+générés dans `reports/figures/` et `reports/tables/` lors de l'exécution du notebook.
 
 ## Limites et précautions éthiques
 

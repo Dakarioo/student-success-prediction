@@ -1,0 +1,2 @@
+model,param,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted
+xgboost,{'n_estimators': 150},0.7740112994350282,0.7112818229050694,0.6875865359396959,0.6946828741963343,0.7628777252938177

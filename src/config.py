@@ -9,10 +9,12 @@ DATA_DIR: Final[Path] = PROJECT_ROOT / "data"
 DATA_RAW_DIR: Final[Path] = DATA_DIR / "raw"
 DATA_INTERIM_DIR: Final[Path] = DATA_DIR / "interim"
 DATA_PROCESSED_DIR: Final[Path] = DATA_DIR / "processed"
+NOTEBOOKS_DIR: Final[Path] = PROJECT_ROOT / "notebooks"
 REPORTS_DIR: Final[Path] = PROJECT_ROOT / "reports"
 FIGURES_DIR: Final[Path] = REPORTS_DIR / "figures"
 TABLES_DIR: Final[Path] = REPORTS_DIR / "tables"
 MODELS_DIR: Final[Path] = PROJECT_ROOT / "models"
+OUTPUTS_DIR: Final[Path] = PROJECT_ROOT / "outputs"
 
 RAW_DATA_FILENAME: Final[str] = "parcours_etudiants.csv"
 RAW_DATA_PATH: Final[Path] = DATA_RAW_DIR / RAW_DATA_FILENAME

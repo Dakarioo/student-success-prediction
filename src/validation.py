@@ -1,6 +1,14 @@
 """Séparation et validation croisée stratifiées avec contrôle des étudiants."""
 
+import time
+
 import pandas as pd
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
 from src import config
@@ -23,7 +31,9 @@ def split_train_test(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def make_cv(y: pd.Series) -> StratifiedKFold:
     """Retourne les plis stratifiés communs à toutes les configurations."""
-    return StratifiedKFold(n_splits=config.N_SPLITS, shuffle=True, random_state=config.RANDOM_STATE)
+    return StratifiedKFold(
+        n_splits=config.N_SPLITS, shuffle=True, random_state=config.RANDOM_STATE
+    )
 
 
 def validate_folds(
@@ -40,34 +50,52 @@ def validate_folds(
 
 
 def cross_validate_model(name, X, y, folds, *, params=None) -> list[dict]:
-    """Évalue un modèle sur les mêmes plis avec F1 macro et score apprentissage."""
-    from sklearn.metrics import f1_score
+    """Évalue un modèle sur les mêmes plis avec métriques complètes et temps d’ajustement."""
+    from src.modeling import decode_target, encode_target, make_model
 
-    from src.modeling import encode_target, make_model
-
+    labels = list(config.TARGET_CLASSES)
     results = []
     for fold_id, (train_idx, valid_idx) in enumerate(folds, start=1):
         model = make_model(name, X, params=params)
-        y_train, mapping = (
-            encode_target(y.iloc[train_idx]) if name == "xgboost" else (y.iloc[train_idx], None)
-        )
-        y_valid = y.iloc[valid_idx]
+        y_train_raw = y.iloc[train_idx]
+        y_valid_raw = y.iloc[valid_idx]
+
         if name == "xgboost":
-            y_valid = y_valid.map(mapping)
-        model.fit(X.iloc[train_idx], y_train)
+            y_fit, mapping = encode_target(y_train_raw)
+        else:
+            y_fit, mapping = y_train_raw, None
+
+        t0 = time.perf_counter()
+        model.fit(X.iloc[train_idx], y_fit)
+        fit_time_s = time.perf_counter() - t0
+
         train_pred = model.predict(X.iloc[train_idx])
         valid_pred = model.predict(X.iloc[valid_idx])
         if name == "xgboost":
-            train_true = y_train
-            valid_true = y_valid
-        else:
-            train_true, valid_true = y_train, y_valid
+            train_pred = decode_target(train_pred, mapping)
+            valid_pred = decode_target(valid_pred, mapping)
+
         results.append(
             {
                 "model": name,
                 "fold": fold_id,
-                "f1_macro": f1_score(valid_true, valid_pred, average="macro"),
-                "train_f1_macro": f1_score(train_true, train_pred, average="macro"),
+                "f1_macro": f1_score(
+                    y_valid_raw, valid_pred, labels=labels, average="macro", zero_division=0
+                ),
+                "train_f1_macro": f1_score(
+                    y_train_raw, train_pred, labels=labels, average="macro", zero_division=0
+                ),
+                "accuracy": accuracy_score(y_valid_raw, valid_pred),
+                "f1_weighted": f1_score(
+                    y_valid_raw, valid_pred, labels=labels, average="weighted", zero_division=0
+                ),
+                "precision_macro": precision_score(
+                    y_valid_raw, valid_pred, labels=labels, average="macro", zero_division=0
+                ),
+                "recall_macro": recall_score(
+                    y_valid_raw, valid_pred, labels=labels, average="macro", zero_division=0
+                ),
+                "fit_time_s": fit_time_s,
                 **(params or {}),
             }
         )
@@ -77,8 +105,6 @@ def cross_validate_model(name, X, y, folds, *, params=None) -> list[dict]:
 def explicit_search(name, X, y, folds, grid: dict[str, list]) -> pd.DataFrame:
     """Teste chaque combinaison par boucles explicites, sans GridSearchCV."""
     from itertools import product
-
-    import pandas as pd
 
     keys = list(grid)
     rows = []

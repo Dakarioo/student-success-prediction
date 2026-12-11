@@ -61,29 +61,29 @@ La répartition est une **proposition** à valider ensemble ; chaque tâche est 
 
 | ID | Tâche | Milestone | Priorité | Dépend de | Responsable proposé | Relecteur | Critère d'acceptation | Statut |
 |---|---|---|---|---|---|---|---|---|
-| T00 | Valider la structure, premier commit, dépôt GitHub public | M0 Initialisation | Haute | — | Membre 1 | Membre 2 | Dépôt public créé sans données ni PDF, les deux membres ont accès en écriture | À faire |
-| T01 | Structure générale et rôle des variables (1.1, 1.2) | M1 Audit | Haute | T00 | Membre 1 | Membre 2 | Tableau variable / type / rôle confronté au dictionnaire | À faire |
-| T02 | Distributions et répartition des classes (1.3, 1.4) | M1 Audit | Haute | T00 | Membre 2 | Membre 1 | Graphiques et effectifs par classe commentés | À faire |
-| T03 | Qualité : manquants, doublons, identifiants, domaines, cohérence (1.5) | M1 Audit | Haute | T01 | Membre 1 | Membre 2 | Chaque anomalie chiffrée et localisée | À faire |
-| T04 | Relations et redondances (1.6) | M1 Audit | Moyenne | T01 | Membre 2 | Membre 1 | Redondances identifiées et justifiées | À faire |
-| T05 | Difficultés et rapport d'audit synthétique (1.7, 1.8) | M1 Audit | Haute | T02, T03, T04 | Membre 1 et 2 | Les deux | Tableau problème / diagnostic / conséquence / solution | À faire |
-| T06 | Choix et justification de la métrique principale | M2 Protocole | Haute | T02 | Membre 1 et 2 | Les deux | Décision consignée dans `decision_log.md` | À faire |
-| T07 | Protocole : identifiants, séparation 80/20, 5 plis, contrôles (`src/validation.py`) | M2 Protocole | Haute | T03, T06 | Membre 2 | Membre 1 | Assertions de non-chevauchement réussies | À faire |
-| T08 | Nettoyage déterministe (2.1) | M3 Prétraitement | Haute | T05 | Membre 1 | Membre 2 | Chaque correction justifiée | À faire |
-| T09 | Sélection des variables (2.2) | M3 Prétraitement | Haute | T05 | Membre 2 | Membre 1 | Liste justifiée (métier, redondance, fuite) | À faire |
-| T10 | Pipelines de transformation et bilan avant/après (2.3, 2.4) | M3 Prétraitement | Haute | T07, T08, T09 | Membre 1 | Membre 2 | Aucun `fit` hors apprentissage | À faire |
-| T11 | Principe des algorithmes (3.1) | M4 Modélisation | Moyenne | T00 | Membre 2 | Membre 1 | Tableau principe / traitements / avantages / limites | À faire |
-| T12 | Référence élémentaire et modèles simples sur les mêmes plis (3.2 à 3.4) | M4 Modélisation | Haute | T10 | Membre 2 | Membre 1 | Tableau moyenne ± écart-type | À faire |
-| T13 | Optimisation KNN et CART par boucles explicites (4.1, 4.2) | M5 Optimisation | Haute | T12 | Membre 1 | Membre 2 | Grilles justifiées, courbes, interprétation | À faire |
-| T14 | Optimisation Random Forest et XGBoost (4.3, 4.4) | M5 Optimisation | Haute | T12 | Membre 2 | Membre 1 | Grilles justifiées, courbes, interprétation | À faire |
-| T15 | Sélection et réentraînement du modèle final (4.5) | M5 Optimisation | Haute | T13, T14 | Membre 1 et 2 | Les deux | Choix argumenté selon la métrique principale | À faire |
-| T16 | Synthèse de validation croisée et sensibilité à la métrique (5.1, 5.2) | M6 Évaluation | Haute | T15 | Membre 1 | Membre 2 | Tableau de synthèse complet | À faire |
-| T17 | Évaluation finale sur le test, matrice de confusion, questions (5.3 à 5.5) | M6 Évaluation | Haute | T15 | Membre 2 | Membre 1 | Test utilisé une seule fois ; 5 questions traitées | À faire |
-| T18 | Importance des variables et interprétation (6.1 à 6.3) | M7 Interprétation | Haute | T17 | Membre 1 | Membre 2 | Distinction prédiction / causalité explicite | À faire |
-| T19 | Recommandation, limites, conclusion (6.4) | M7 Interprétation | Haute | T18 | Membre 2 | Membre 1 | Recommandation argumentée et prudente | À faire |
-| T20 | Intégration et réexécution complète du notebook final | M8 Livraison | Haute | T05, T10, T16, T17, T19 | Intégrateur désigné | Autre membre | *Restart & Run All* sans erreur | À faire |
-| T21 | Synthèse décisionnelle | M8 Livraison | Haute | T19 | Membre 1 et 2 | Les deux | Compréhensible par un non-spécialiste | À faire |
-| T22 | Vérifications finales et remise sur Moodle | M8 Livraison | Haute | T20, T21 | Membre 1 et 2 | Les deux | Checklist finale (section 11) cochée | À faire |
+| T00 | Valider la structure, premier commit, dépôt GitHub public | M0 Initialisation | Haute | — | Membre 1 | Membre 2 | Dépôt public créé sans données ni PDF, les deux membres ont accès en écriture | Terminée |
+| T01 | Structure générale et rôle des variables (1.1, 1.2) | M1 Audit | Haute | T00 | Membre 1 | Membre 2 | Tableau variable / type / rôle confronté au dictionnaire | Terminée |
+| T02 | Distributions et répartition des classes (1.3, 1.4) | M1 Audit | Haute | T00 | Membre 2 | Membre 1 | Graphiques et effectifs par classe commentés | Terminée |
+| T03 | Qualité : manquants, doublons, identifiants, domaines, cohérence (1.5) | M1 Audit | Haute | T01 | Membre 1 | Membre 2 | Chaque anomalie chiffrée et localisée | Terminée |
+| T04 | Relations et redondances (1.6) | M1 Audit | Moyenne | T01 | Membre 2 | Membre 1 | Redondances identifiées et justifiées | Terminée |
+| T05 | Difficultés et rapport d'audit synthétique (1.7, 1.8) | M1 Audit | Haute | T02, T03, T04 | Membre 1 et 2 | Les deux | Tableau problème / diagnostic / conséquence / solution | Terminée |
+| T06 | Choix et justification de la métrique principale | M2 Protocole | Haute | T02 | Membre 1 et 2 | Les deux | Décision consignée dans `decision_log.md` | Terminée |
+| T07 | Protocole : identifiants, séparation 80/20, 5 plis, contrôles (`src/validation.py`) | M2 Protocole | Haute | T03, T06 | Membre 2 | Membre 1 | Assertions de non-chevauchement réussies | Terminée |
+| T08 | Nettoyage déterministe (2.1) | M3 Prétraitement | Haute | T05 | Membre 1 | Membre 2 | Chaque correction justifiée | Terminée |
+| T09 | Sélection des variables (2.2) | M3 Prétraitement | Haute | T05 | Membre 2 | Membre 1 | Liste justifiée (métier, redondance, fuite) | Terminée |
+| T10 | Pipelines de transformation et bilan avant/après (2.3, 2.4) | M3 Prétraitement | Haute | T07, T08, T09 | Membre 1 | Membre 2 | Aucun `fit` hors apprentissage | Terminée |
+| T11 | Principe des algorithmes (3.1) | M4 Modélisation | Moyenne | T00 | Membre 2 | Membre 1 | Tableau principe / traitements / avantages / limites | Terminée |
+| T12 | Référence élémentaire et modèles simples sur les mêmes plis (3.2 à 3.4) | M4 Modélisation | Haute | T10 | Membre 2 | Membre 1 | Tableau moyenne ± écart-type | Terminée |
+| T13 | Optimisation KNN et CART par boucles explicites (4.1, 4.2) | M5 Optimisation | Haute | T12 | Membre 1 | Membre 2 | Grilles justifiées, courbes, interprétation | Terminée |
+| T14 | Optimisation Random Forest et XGBoost (4.3, 4.4) | M5 Optimisation | Haute | T12 | Membre 2 | Membre 1 | Grilles justifiées, courbes, interprétation | Terminée |
+| T15 | Sélection et réentraînement du modèle final (4.5) | M5 Optimisation | Haute | T13, T14 | Membre 1 et 2 | Les deux | Choix argumenté selon la métrique principale | Terminée |
+| T16 | Synthèse de validation croisée et sensibilité à la métrique (5.1, 5.2) | M6 Évaluation | Haute | T15 | Membre 1 | Membre 2 | Tableau de synthèse complet | Terminée |
+| T17 | Évaluation finale sur le test, matrice de confusion, questions (5.3 à 5.5) | M6 Évaluation | Haute | T15 | Membre 2 | Membre 1 | Test utilisé une seule fois ; 5 questions traitées | Terminée |
+| T18 | Importance des variables et interprétation (6.1 à 6.3) | M7 Interprétation | Haute | T17 | Membre 1 | Membre 2 | Distinction prédiction / causalité explicite | Terminée |
+| T19 | Recommandation, limites, conclusion (6.4) | M7 Interprétation | Haute | T18 | Membre 2 | Membre 1 | Recommandation argumentée et prudente | Terminée |
+| T20 | Intégration et réexécution complète du notebook final | M8 Livraison | Haute | T05, T10, T16, T17, T19 | Intégrateur désigné | Autre membre | *Restart & Run All* sans erreur | Terminée |
+| T21 | Synthèse décisionnelle | M8 Livraison | Haute | T19 | Membre 1 et 2 | Les deux | Compréhensible par un non-spécialiste | Terminée |
+| T22 | Vérifications finales et remise sur Moodle | M8 Livraison | Haute | T20, T21 | Membre 1 et 2 | Les deux | Checklist finale (section 11) cochée | À finaliser (noms des auteurs et dépôt Moodle) |
 
 **Chemin critique :** T00 → T01 → T03 → T05 → T08/T09 → T10 → T12 → T13/T14 → T15 → T17 → T18 → T19 → T20 → T22.
 
